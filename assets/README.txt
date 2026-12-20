@@ -1,0 +1,1 @@
+All-FutboL uses one licensed Lionel Messi photograph from Wikimedia Commons as the shared visual backdrop and as the subtle home hero accent. CSS uses a light blue overlay so text remains readable. If the remote image is offline, the gradient still remains. Image attribution and licence details are listed in README.md.
