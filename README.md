@@ -1,47 +1,58 @@
 # All-FutboL
 
-All-FutboL is a responsive football website created with HTML, CSS and JavaScript. It provides football fixtures, match information, club and competition profiles, football news, language switching and a separate information page for the Nepal Football League.
+All-FutboL is a responsive, framework-free football website built with HTML, CSS, and JavaScript. It brings fixtures, match details, clubs, competitions, news, language switching, favourites, and Nepal Football League information into one interface.
 
-The project does not use React, Vue, Angular or a JavaScript build system. It uses normal HTML pages, external CSS stylesheets and plain browser JavaScript.
+## Features
 
-## Project purpose
+- Browse fixtures and results by date and competition
+- View available match facts, lineups, statistics, and commentary
+- Explore clubs and competitions and open their profiles
+- Save favourite teams in browser storage
+- Filter football news and transfer headlines
+- Switch the interface between English and Nepali
+- Browse Nepal Football League clubs and individual club profiles
+- Use the interface across mobile, tablet, and desktop layouts
 
-The website aims to place football information in one clear interface. Visitors can:
+> The project does not invent unavailable match, player, or season information. Where data is not published, the relevant section explains that it is unavailable.
 
-- Browse fixtures by date and competition.
-- Open a match and view available facts, lineups, statistics and commentary.
-- Explore football clubs and competitions.
-- Save favourite teams in the browser.
-- Read football news and transfer headlines from publisher feeds.
-- Change the interface language between English and Nepali.
-- Explore the announced Nepal Football League, its ten clubs and individual club pages.
-- Use the website on mobile phones, tablets and desktop computers.
+## Technology
 
-The project does not invent unavailable match, player or season information. When a fixture, squad or statistic is not available, the website displays an unavailable or not-published message.
+- **HTML5** — page structure and content
+- **CSS3** — layouts, responsive styles, themes, and animations
+- **JavaScript** — data loading, rendering, filtering, translations, and browser storage
+- **ESPN public endpoints** — primary football data source
+- **football-data.org** — optional additional data source
+- **RSS2JSON** — RSS feed loading
 
-## Technology used
+No package manager, framework, or build system is required.
 
-### Programming languages
+## Getting Started
 
-- **HTML5** creates the page structure, navigation, forms and content sections.
-- **CSS3** provides layout, colours, spacing, glass-style panels, responsive design, hover effects and animations.
-- **JavaScript** handles page loading, API requests, filtering, search, translations, local storage, rendering and cursor movement.
+Run the project through a local web server. Fetching live data is more reliable from `http://localhost` than when HTML files are opened directly.
 
-### Software and tools
+### Visual Studio Code with Live Server
 
-- **Visual Studio Code** was used to write and organise the project files.
-- **Google Chrome or Microsoft Edge** was used to open and test the website.
-- **Live Server extension for VS Code** was used to run the project through a local web address.
-- **Python 3 built-in HTTP server** was used as an alternative way to run the website locally.
-- **Browser Developer Tools** was used to inspect layout, console errors and network requests.
-- **Git** was used for version control and project source management.
+1. Open the project folder in Visual Studio Code.
+2. Install the **Live Server** extension.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
 
-No package manager or framework installation is required.
+### Python HTTP server
 
-## Folder structure
+From the project root:
+
+```powershell
+python -m http.server 8000
+```
+
+Then visit [http://localhost:8000](http://localhost:8000).
+
+The project can also be deployed to a static web host because it consists of HTML, CSS, JavaScript, JSON, and image assets.
+
+## Project Structure
 
 ```text
-All_FUTBOL/
+.
 ├── assets/
 │   ├── footbal-icon.webp
 │   └── README.txt
@@ -74,335 +85,101 @@ All_FUTBOL/
 └── README.md
 ```
 
-## HTML pages
+## Pages
 
-### `index.html`
+| Page | Purpose |
+| --- | --- |
+| `index.html` | Home page, match centre, favourites, and featured Nepal Football League entry |
+| `matches.html` | Fixtures and results with date and competition filters |
+| `match.html` | Match facts, lineups, statistics, and commentary |
+| `news.html` | Football news and transfer headlines |
+| `explore.html` | Searchable club and competition directory |
+| `profile.html` | Shared club or competition profile page |
+| `nepal-league.html` | Nepal Football League overview and club directory |
+| `nepal-club.html` | Individual Nepal Football League club profile |
 
-The home page contains:
+## How It Works
 
-- The All-FutboL header and navigation.
-- The main title and project introduction.
-- A clickable Nepal Football League feature card.
-- The match-centre section.
-- Date and competition filters.
-- Favourite-team information.
-- Project information and footer content.
+### Match data
 
-### `matches.html`
+1. The user selects a date and competition.
+2. `matches.js` passes the request to `api.js`.
+3. ESPN public data is loaded, or football-data.org is used when configured.
+4. `api.js` converts supported source data into the format used by the interface.
+5. Match cards are grouped and rendered; successful responses are cached in browser storage.
+6. Selecting a match opens `match.html` and the available match sections are displayed.
 
-This page provides the complete fixtures and results view. The visitor chooses a date and competition, and JavaScript requests or loads the related football records.
+### Clubs and profiles
 
-### `match.html`
+1. `explore.js` loads the club or competition directory.
+2. Search text filters the available entries.
+3. Profile links open `profile.html`.
+4. `profile.js` reads the URL parameters and renders the matching information.
+5. Favourite teams are stored locally and can appear on the home page.
 
-This page opens after selecting a fixture. The URL contains the match ID and, for ESPN results, the competition information. JavaScript reads the URL parameters and displays the available match facts, lineups, statistics and commentary in tabbed sections.
+### News
 
-### `news.html`
+`news.js` reads feed addresses from `config.js`, loads RSS data through the configured RSS-to-JSON service, filters football and transfer headlines, and links results to the original publishers.
 
-This page loads football publisher feeds. JavaScript filters news into categories, searches headlines and creates links back to the original publishers.
+### Language and caching
 
-### `explore.html`
+`i18n.js` replaces elements marked for translation and persists the selected language. `storage.js` saves successful responses and favourite teams, checks cache freshness, and provides fallback saved data when a network request fails.
 
-This page contains a searchable club and competition directory. Teams and competitions can be opened into profile pages. A team can also be saved as a favourite.
+### Responsive interface
 
-### `profile.html`
+The styles use flexible grids, fluid widths, and media queries. At smaller widths, navigation becomes mobile-friendly and match, league, and club layouts adapt to narrower screens.
 
-This shared profile page displays club or competition information. JavaScript checks whether the URL requests a team or a competition and renders the matching profile.
+## Configuration
 
-### `nepal-league.html`
+### Optional football-data.org integration
 
-This page gives the Nepal Football League its own complete section. It contains:
+Open `js/config.js` and set a valid token in `apiKey`. If the field is empty, ESPN public data is used by default.
 
-- League overview facts.
-- Fixture-format information.
-- Club cards.
-- Club search and selection.
-- Player and season-stat availability messages.
-- Links to the official league and club websites.
+The token is stored in browser-visible JavaScript. This arrangement is suitable for a student demonstration, but a production website should keep private credentials on a secure backend.
 
-### `nepal-club.html`
+### External services
 
-This page opens when a Nepal League club is selected. It reads the club ID from the page URL and displays club identity, location, nickname and achievements.
+The project uses or may use:
 
-## CSS files
+- ESPN public scoreboard, team, and match-summary endpoints
+- Optional football-data.org API integration
+- Sky Sports and BBC Sport RSS feeds through RSS2JSON
+- Nepal Football League official information
+- Remote Wikimedia Commons, Unsplash, and other external images
 
-### `css/base.css`
+Live information may change or become unavailable because of source and network conditions.
 
-This file controls the shared design across every page:
+## Nepal Football League Information
 
-- Page colours and root variables.
-- Fonts and text styles.
-- Header and navigation.
-- Buttons and form controls.
-- Glass-style panels.
-- Page backgrounds.
-- The football mouse cursor.
-- Scroll reveal animations.
-- Responsive header and mobile behaviour.
+The Nepal Football League page presents announced season information as announced, rather than as an already-completed competition.
 
-### `css/pages.css`
+According to the currently documented official format:
 
-This file controls page-specific layouts:
+- Season one includes ten clubs
+- The proposed kick-off is in Kathmandu on 13 February 2027
+- Kathmandu, Pokhara, Dhangadhi, and Biratnagar are host cities
+- The format includes a double-leg league stage
+- A proposed top-four playoff route is included
+- Official match, squad, and season records should be added only after verified publication
 
-- Match cards and team rows.
-- Match-centre tabs.
-- News cards.
-- Club directory cards.
-- Team profiles.
-- The Nepal League feature and club grid.
-- Mobile layouts for the match and league sections.
+## Testing
 
-## JavaScript files
+Manually verify changes involving:
 
-### `js/config.js`
+- Page navigation and internal links
+- JavaScript console errors
+- Mobile and desktop layouts
+- English and Nepali language switching
+- Match, club, and news loading
+- Cache fallback behaviour
+- Mobile navigation
+- Cursor and background behaviour
 
-Stores the public website configuration, including API settings, cache duration and news feed addresses.
+## Image and Content Credits
 
-### `js/api.js`
+- Lionel Messi photograph: Wikimedia Commons, wonker, CC BY 2.0
+- Cristiano Ronaldo photograph: Wikimedia Commons, AtilaTheHun, CC BY 2.0
+- Stadium and match photographs: Unsplash, used as remote CSS backgrounds
+- Custom football cursor: `assets/footbal-icon.webp`
 
-Connects the website to football data sources. It:
-
-- Builds requests to ESPN public endpoints.
-- Builds optional football-data.org requests.
-- Converts ESPN event data into the format used by the page.
-- Loads match scores, team lists and match summaries.
-- Supplies clear error values when a network request fails.
-
-### `js/storage.js`
-
-Controls browser local storage. It:
-
-- Saves successful API responses.
-- Reads cached data.
-- Checks whether cached data is still fresh.
-- Stores the user's favourite teams.
-- Stores the selected language and background sequence.
-
-### `js/ui.js`
-
-Contains shared functions for:
-
-- Finding HTML elements.
-- Escaping text before it is inserted into the page.
-- Formatting dates.
-- Creating match and club cards.
-- Opening and closing mobile navigation.
-- Changing backgrounds across page visits.
-- Running the football-ball mouse follower.
-- Starting scroll reveal animations.
-
-### `js/matches.js`
-
-Runs `matches.html` and the match section on the home page. It reads the selected date and competition, loads matches, renders fixture groups and restores cached results when necessary.
-
-### `js/match.js`
-
-Reads the match ID from `match.html`, requests or restores the match, and creates the Facts, Lineups, Stats and Commentary sections.
-
-### `js/explore.js`
-
-Loads the club or competition directory, receives search input and creates profile links. It also attaches favourite-team buttons to team cards.
-
-### `js/profile.js`
-
-Uses URL parameters to identify a club or competition and renders its profile. Missing information is clearly marked as unavailable.
-
-### `js/news.js`
-
-Loads RSS news, removes unwanted HTML, filters transfer and regular football headlines and displays publisher links.
-
-### `js/i18n.js`
-
-Stores English and Nepali translations. When a language button is selected, JavaScript translates marked elements and saves the language in local storage.
-
-### `js/nepal.js`
-
-Stores the ten Nepal League club records and controls the league tabs for fixtures, clubs, players and achievements.
-
-### `js/nepal-club.js`
-
-Reads a club ID from `nepal-club.html` and displays that club's location, nickname and known achievements.
-
-## Assets and data
-
-### `assets/footbal-icon.webp`
-
-This is the custom football image used by the animated mouse follower. JavaScript shows the image as a smooth cursor replacement on fine-pointer devices.
-
-### `assets/README.txt`
-
-Records the purpose of the asset folder and image/background usage notes.
-
-### `data/sample-real-snapshot.json`
-
-Contains an archived real football result. It is separate from live match loading and is not presented as a current fixture or score.
-
-## How the website works
-
-### Page loading
-
-1. The browser opens an HTML page.
-2. The page loads `css/base.css` and `css/pages.css`.
-3. JavaScript files in the HTML `<head>` are loaded with `defer`.
-4. Shared JavaScript creates the navigation, language controls, cursor follower and scroll animations.
-5. The page-specific JavaScript reads controls and requests or renders data.
-
-### Match workflow
-
-1. The user opens the home page or matches page.
-2. JavaScript sets today's date in the date field.
-3. The user chooses a date and competition.
-4. `matches.js` sends the request through `api.js`.
-5. ESPN public scoreboard data is loaded or football-data.org is used when configured.
-6. Data is converted into a common match format.
-7. `matches.js` groups the matches by competition and creates the fixture cards.
-8. Successful responses are saved in browser local storage.
-9. Selecting a match opens `match.html?id=...&source=...&league=...`.
-10. `match.js` reads the URL, loads the complete match where available and creates the match tabs.
-
-### Club workflow
-
-1. The user opens `explore.html`.
-2. `explore.js` loads teams or competitions.
-3. Search text is compared with club or league names.
-4. The matching result receives a link to `profile.html`.
-5. `profile.js` reads the team or competition ID from the URL.
-6. The profile page shows available club or competition information.
-7. Favourite teams are saved in local storage and appear on the home page.
-
-### News workflow
-
-1. `news.js` reads the RSS feed addresses from `config.js`.
-2. RSS data is requested through the configured RSS-to-JSON service.
-3. The returned headlines are filtered for football and transfer categories.
-4. Search input further filters the article cards.
-5. Every result links to the original publisher.
-
-### Nepal League workflow
-
-1. The user selects the Nepal Football League card on the home page.
-2. The browser opens `nepal-league.html`.
-3. `nepal.js` renders club cards and league tabs.
-4. The user chooses Fixtures, Clubs, Players or Stats.
-5. Fixture and season details are shown only when officially available.
-6. Selecting a club opens `nepal-club.html?id=club-name`.
-7. `nepal-club.js` reads the ID and displays the matching club profile.
-
-### Language workflow
-
-1. The user presses EN or NP.
-2. `i18n.js` finds elements marked for translation.
-3. It replaces the visible text with the selected language.
-4. The preference is saved in browser local storage.
-5. The preference is reused on every page.
-
-### Cache workflow
-
-1. A successful network response is stored with a timestamp.
-2. The next visit checks whether the cached data is fresh.
-3. Fresh data is displayed immediately.
-4. Refreshing clears or bypasses the cached match request.
-5. When a request fails, the page checks for an older saved response.
-6. Saved data is shown with a saved-time message.
-
-### Background and cursor workflow
-
-1. `ui.js` reads the saved background sequence value.
-2. It assigns one of the stadium or football-player themes to the body.
-3. The next number in the sequence is saved for the next page load or navigation.
-4. CSS applies a light blue overlay so content remains readable.
-5. On a mouse-controlled screen, JavaScript creates a 46-pixel ball cursor.
-6. The cursor smoothly follows the mouse position.
-7. It scales or rotates while hovering over interactive elements or pressing the mouse.
-8. Touch devices keep normal touch behaviour.
-
-## Responsive design
-
-The CSS uses flexible grids, flexible widths and media queries. At smaller screen widths:
-
-- Navigation becomes a mobile menu.
-- Match and league grids become one column.
-- Club cards stack vertically.
-- Match rows use smaller spacing.
-- Text and controls remain usable.
-
-## How to run the project
-
-Do not rely only on double-clicking the HTML files. Fetching live data may require a local web server.
-
-### Method 1: VS Code Live Server
-
-1. Open the project folder in Visual Studio Code.
-2. Install the Live Server extension.
-3. Right-click `index.html`.
-4. Select **Open with Live Server**.
-5. Use the local address shown by Live Server.
-
-### Method 2: Python HTTP server
-
-Open a terminal in the project folder and enter:
-
-```powers
-python -m http.server 8000
-```
-
-Then open:
-
-```text
-http://localhost:8000
-```
-
-The project can also be hosted by a static website host because it only contains HTML, CSS, JavaScript, JSON and image files.
-
-## External data and image sources
-
-- ESPN public scoreboard, team and match-summary endpoints.
-- Optional football-data.org API integration.
-- Sky Sports and BBC Sport RSS feeds through RSS2JSON.
-- Nepal Football League official website for announced league and club information.
-- Wikimedia Commons player photographs.
-- Unsplash stadium and football photographs.
-
-Live information can change or fail. Published availability and network access affect what the website can display.
-
-## Nepal Football League information
-
-The Nepal Football League page presents the announced season information as announced, not as an already-played competition. The official format, as published on `nfl.com.np`, includes:
-
-- Ten clubs in season one.
-- A planned kick-off in Kathmandu on 13 February 2027.
-- Kathmandu, Pokhara, Dhangadhi and Biratnagar as host cities.
-- A double-leg league format.
-- A proposed top-four playoff route.
-- 90 regular-season matches plus a proposed playoff path.
-
-Official player squads and completed match records are not invented. They should be added only after the league publishes verified fixtures, player lists and results.
-
-## Optional football-data.org setup
-
-Open `js/config.js` and place a valid token in `apiKey`. If the field is empty, the project uses ESPN public data by default.
-
-The token is stored in browser-visible JavaScript. This setup is suitable for a student demonstration. A production website should place any private API key on a secure backend server.
-
-## Testing and verification
-
-During development, the project was checked for:
-
-- Page navigation and broken links.
-- JavaScript syntax in browser Developer Tools.
-- Mobile and desktop layouts.
-- English and Nepali language switching.
-- Match, club and news loading.
-- Cached-data fallback behaviour.
-- Football cursor movement and hover behaviour.
-- Page reload and page-navigation backgrounds.
-
-## Image credits
-
-- Lionel Messi photograph: Wikimedia Commons, wonker, CC BY 2.0.
-- Cristiano Ronaldo photograph: Wikimedia Commons, AtilaTheHun, CC BY 2.0.
-- Stadium and match photographs: Unsplash, used as remote CSS backgrounds.
-- Custom football cursor: `assets/footbal-icon.webp`.
-
-Before public redistribution, verify the current licence and attribution requirements of every external image.
-#   O r g i n a l - A L L F U T B O L  
- 
+Before public redistribution, verify the current licence and attribution requirements for every external image.
